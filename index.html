@@ -64,6 +64,8 @@
     --foot-ink-2: #C9B8A4;
     --foot-gold: #E0AE62;
     --foot-line: #5A4030;
+    --veil-a: rgba(250, 244, 233, 0.88);
+    --veil-b: rgba(245, 232, 212, 0.78);
   }
   @media (prefers-color-scheme: dark) {
     :root {
@@ -95,16 +97,23 @@
       --foot-ink-2: #C9B8A4;
       --foot-gold: #E0AE62;
       --foot-line: #4A3324;
+      --veil-a: rgba(26, 17, 12, 0.90);
+      --veil-b: rgba(40, 26, 17, 0.82);
     }
   }
 
   * { box-sizing: border-box; }
   [hidden] { display: none !important; }
 
-  html, body {
+  html {
     margin: 0;
     padding: 0;
     background: var(--ground);
+  }
+  body {
+    margin: 0;
+    padding: 0;
+    background: transparent;
     color: var(--ink);
     font-family: Pretendard, system-ui, -apple-system, "Apple SD Gothic Neo", sans-serif;
     font-size: 16px;
@@ -113,6 +122,17 @@
     overflow-wrap: break-word;
     -webkit-tap-highlight-color: transparent;
     -webkit-text-size-adjust: 100%;
+  }
+  /* 흰 여백 대신 은은한 베이커리 사진을 깔고 따뜻한 베일을 덮는다 */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      linear-gradient(180deg, var(--veil-a) 0%, var(--veil-b) 45%, var(--veil-a) 100%),
+      url("assets/bg-cafe.jpg") center / cover no-repeat;
   }
 
   button, input, select, textarea {
@@ -413,37 +433,155 @@
     margin-top: 2px;
   }
   .kind {
-    min-height: 68px;
-    padding: 11px 12px;
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    min-height: 74px;
+    padding: 12px 13px;
     text-align: left;
-    background: var(--paper);
-    border: 1px solid var(--line);
+    background-color: #1E120B;
+    background-size: cover;
+    background-position: center right;
+    background-repeat: no-repeat;
+    border: 1px solid rgba(224, 174, 98, 0.55);
     border-radius: 14px;
+    color: #FFF8EC;
     cursor: pointer;
-    transition: transform .08s, border-color .15s, background .15s;
+    box-shadow: 0 8px 20px rgba(20, 11, 6, 0.22);
+    transition: transform .08s, border-color .15s, box-shadow .15s;
   }
+  .kind::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(100deg, rgba(16, 9, 4, 0.93) 0%, rgba(16, 9, 4, 0.80) 55%, rgba(16, 9, 4, 0.42) 100%);
+  }
+  .kind-pickup { background-image: url("assets/menu-premium.jpg"); }
+  .kind-b2b { background-image: url("assets/bg-b2b.jpg"); background-position: center 62%; }
   .kind:active { transform: scale(.98); }
   .kind .k-title {
     display: block;
     font-family: Hahmlet, "Noto Serif KR", Georgia, serif;
-    font-size: 15px;
-    font-weight: 700;
+    font-size: 15.5px;
+    font-weight: 800;
     line-height: 1.35;
     letter-spacing: -0.01em;
+    color: #FFFBF2;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.65);
   }
   .kind .k-sub {
     display: block;
     margin-top: 4px;
-    font-size: 11.5px;
+    font-size: 12px;
+    font-weight: 600;
     line-height: 1.4;
-    color: var(--ink-2);
+    color: #F1DFC6;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
   }
   .kind.active {
     border-color: var(--gold);
-    background: var(--gold-soft);
-    box-shadow: inset 0 0 0 1px var(--gold);
+    box-shadow: inset 0 0 0 2px var(--gold), 0 10px 24px rgba(20, 11, 6, 0.35);
   }
-  .kind.active .k-title { color: var(--gold-ink); }
+  .kind.active::before {
+    background: linear-gradient(100deg, rgba(72, 41, 12, 0.90) 0%, rgba(48, 27, 10, 0.70) 55%, rgba(16, 9, 4, 0.28) 100%);
+  }
+  .kind.active .k-title { color: #FFE2AE; }
+
+  /* ---------- Photo-backed sections ---------- */
+  .photo-panel {
+    position: relative;
+    margin-top: 18px;
+    padding: 20px 14px 20px;
+    border-radius: 22px;
+    overflow: hidden;
+    isolation: isolate;
+    border: 1px solid rgba(224, 174, 98, 0.55);
+    box-shadow: 0 14px 34px rgba(20, 11, 6, 0.30);
+    background-color: #1E120B;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    color: #FFF8EC;
+  }
+  .photo-panel::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(180deg, rgba(18, 10, 5, 0.80) 0%, rgba(18, 10, 5, 0.72) 38%, rgba(18, 10, 5, 0.88) 100%);
+  }
+  .photo-menu { background-image: url("assets/bg-menu.jpg"); background-position: center 45%; }
+  .photo-menu::before {
+    background: linear-gradient(180deg, rgba(18, 10, 5, 0.58) 0%, rgba(18, 10, 5, 0.62) 28%, rgba(18, 10, 5, 0.86) 100%);
+  }
+  .photo-pickup { background-image: url("assets/bg-cafe.jpg"); background-position: center 68%; }
+  .photo-b2b { background-image: url("assets/bg-b2b.jpg"); background-position: center 55%; }
+  .photo-consult { background-image: url("assets/bg-cafe.jpg"); background-position: center 25%; }
+  .photo-panel .sec-num { color: #F3C57F; font-size: 15px; }
+  .photo-panel .sec-title {
+    color: #FFFBF3;
+    font-size: 22px;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+  }
+  .photo-panel .sec-sub {
+    margin: 6px 0 14px;
+    color: #F2E4D0;
+    font-size: 13.5px;
+    font-weight: 600;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.65);
+  }
+  .photo-panel .lbl {
+    color: #FFF8EC;
+    font-size: 14px;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.65);
+  }
+  .photo-panel .lbl .opt { color: #E8D6BC; }
+  .photo-panel .hint { color: #F2E4D0; font-weight: 600; }
+  .photo-panel .hint.warn { color: #FFB6A2; }
+  .photo-panel .err { color: #FFBCAA; }
+  .photo-panel .input,
+  .photo-panel .select,
+  .photo-panel .textarea {
+    background-color: #FFFDF9;
+    border-color: rgba(224, 174, 98, 0.80);
+    color: #2B1B12;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+  }
+  .photo-panel .select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 6l4.5 4.5L12.5 6' fill='none' stroke='%236B5544' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+  }
+  .photo-panel .input::placeholder,
+  .photo-panel .textarea::placeholder { color: #7A6756; opacity: .9; }
+  .photo-panel .chip {
+    background: rgba(255, 250, 242, 0.95);
+    color: #33241A;
+    border-color: rgba(224, 174, 98, 0.75);
+    font-weight: 700;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
+  }
+  .photo-panel .chip.on {
+    background: var(--gold);
+    color: #2B1B12;
+    border-color: #FFE2AE;
+    box-shadow: 0 0 0 2px rgba(255, 226, 174, 0.45);
+  }
+  .photo-panel .inq {
+    background: rgba(255, 250, 242, 0.95);
+    border-color: rgba(224, 174, 98, 0.65);
+    color: #2B1B12;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  }
+  .photo-panel .inq-title { color: #2B1B12; font-size: 15px; font-weight: 800; }
+  .photo-panel .inq-note { color: #4E3B2D; font-size: 12.5px; font-weight: 600; }
+  .photo-panel .inq .radio-mark { background: #FFFDF9; border-color: var(--line-strong); }
+  .photo-panel .inq.on {
+    border-color: var(--gold);
+    background: #FFF1D6;
+    box-shadow: 0 0 0 2px rgba(224, 174, 98, 0.7);
+  }
 
   /* ---------- Sections ---------- */
   .panel { margin-top: 22px; }
@@ -476,62 +614,84 @@
   }
 
   /* ---------- Menu ---------- */
-  .menu-list { display: grid; gap: 8px; }
+  .menu-list { display: grid; gap: 10px; }
   .menu-item {
+    position: relative;
     display: flex;
     align-items: center;
     gap: 10px;
-    padding: 13px 12px 13px 15px;
-    background: var(--paper);
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    box-shadow: 0 4px 14px rgba(43, 27, 18, 0.05);
+    min-height: 112px;
+    padding: 15px 12px 15px 16px;
+    background-color: #1E120B;
+    background-image:
+      linear-gradient(90deg, rgba(16, 9, 4, 0.96) 0%, rgba(16, 9, 4, 0.90) 42%, rgba(16, 9, 4, 0.62) 74%, rgba(16, 9, 4, 0.38) 100%),
+      var(--mi-photo, none);
+    background-size: cover;
+    background-position: center right;
+    background-repeat: no-repeat;
+    border: 1.5px solid rgba(224, 174, 98, 0.55);
+    border-radius: 18px;
+    box-shadow: 0 10px 24px rgba(10, 5, 2, 0.32);
+    color: #FFF8EC;
     cursor: pointer;
     user-select: none;
     -webkit-user-select: none;
-    transition: border-color .15s, background .15s, transform .08s, box-shadow .15s;
+    overflow: hidden;
+    transition: border-color .15s, transform .08s, box-shadow .15s;
   }
   .menu-item:active { transform: scale(.99); }
   @media (hover: hover) {
-    .menu-item:hover { border-color: var(--gold); box-shadow: 0 8px 20px rgba(43, 27, 18, 0.09); }
+    .menu-item:hover { border-color: #FFD28C; box-shadow: 0 12px 28px rgba(10, 5, 2, 0.42); }
   }
   .menu-item.in-cart {
-    border-color: var(--gold);
-    background: var(--gold-soft);
+    border-color: #FFD28C;
+    background-image:
+      linear-gradient(90deg, rgba(74, 42, 12, 0.95) 0%, rgba(84, 48, 14, 0.86) 48%, rgba(40, 22, 8, 0.56) 100%),
+      var(--mi-photo, none);
+    box-shadow: 0 0 0 2px rgba(224, 174, 98, 0.55), 0 10px 24px rgba(10, 5, 2, 0.32);
   }
   .mi-info { flex: 1; min-width: 0; }
   .mi-name {
     margin: 0;
     font-family: Hahmlet, "Noto Serif KR", Georgia, serif;
-    font-size: 16px;
-    font-weight: 700;
-    line-height: 1.35;
+    font-size: 19px;
+    font-weight: 800;
+    line-height: 1.32;
     letter-spacing: -0.01em;
+    color: #FFFBF3;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
   }
   .mi-desc {
-    margin: 3px 0 0;
-    font-size: 12.5px;
+    margin: 4px 0 0;
+    font-size: 14px;
+    font-weight: 600;
     line-height: 1.45;
-    color: var(--ink-2);
+    color: #F4E6D2;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.8);
   }
   .mi-price {
-    margin: 6px 0 0;
+    display: inline-block;
+    margin: 7px 0 0;
     font-family: "Bodoni Moda", "Hahmlet", serif;
-    font-size: 16px;
-    font-weight: 600;
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1.2;
+    color: #FFCE7E;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
     font-variant-numeric: tabular-nums;
   }
   .mi-ctrl { flex: none; display: flex; align-items: center; }
   .add-btn {
-    height: 44px;
-    min-width: 62px;
-    padding: 0 15px;
+    height: 48px;
+    min-width: 60px;
+    padding: 0 14px;
     border-radius: 999px;
-    border: 1px solid var(--gold);
-    background: var(--gold);
+    border: 1px solid #FFE0A8;
+    background: linear-gradient(180deg, #F0B45C 0%, #D99A3C 100%);
     color: #2B1B12;
-    font-size: 14px;
-    font-weight: 700;
+    font-size: 15px;
+    font-weight: 800;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
     cursor: pointer;
     transition: transform .08s;
   }
@@ -544,11 +704,11 @@
     height: 44px;
     padding: 0;
     border-radius: 50%;
-    border: 1px solid var(--line-strong);
-    background: var(--paper);
-    color: var(--ink);
+    border: 1px solid #FFE0A8;
+    background: rgba(255, 248, 236, 0.96);
+    color: #2B1B12;
     font-size: 20px;
-    font-weight: 600;
+    font-weight: 700;
     line-height: 1;
     display: flex;
     align-items: center;
@@ -556,13 +716,15 @@
     cursor: pointer;
     transition: transform .08s, background .15s;
   }
-  .icon-step:active { transform: scale(.92); background: var(--paper-2); }
+  .icon-step:active { transform: scale(.92); background: #F3E4CC; }
   .mi-qty {
     min-width: 30px;
     text-align: center;
     font-family: "Bodoni Moda", serif;
-    font-size: 18px;
-    font-weight: 600;
+    font-size: 19px;
+    font-weight: 700;
+    color: #FFFBF3;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7);
     font-variant-numeric: tabular-nums;
   }
 
@@ -727,37 +889,49 @@
 
   /* ---------- Docket total ---------- */
   .docket-total {
-    margin-top: 20px;
-    padding: 14px 16px;
-    background: var(--paper);
-    border: 1px dashed var(--line-strong);
-    border-radius: 14px;
+    position: relative;
+    margin-top: 16px;
+    padding: 16px 16px 14px;
+    background-color: #1E120B;
+    background-image:
+      linear-gradient(100deg, rgba(18, 10, 5, 0.95) 0%, rgba(18, 10, 5, 0.88) 55%, rgba(18, 10, 5, 0.66) 100%),
+      url("assets/menu-premium.jpg");
+    background-size: cover;
+    background-position: center 65%;
+    border: 1px dashed rgba(224, 174, 98, 0.75);
+    border-radius: 18px;
+    color: #FFF8EC;
+    box-shadow: 0 12px 28px rgba(10, 5, 2, 0.30);
   }
   .dt-items {
     margin: 0 0 8px;
-    font-size: 12.5px;
+    font-size: 13px;
+    font-weight: 600;
     line-height: 1.5;
-    color: var(--ink-2);
+    color: #F2E4D0;
   }
   .dt-row {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
     padding: 2px 0;
-    font-size: 14px;
-    color: var(--ink-2);
+    font-size: 14.5px;
+    font-weight: 600;
+    color: #EADACA;
   }
   .dt-row.big {
     margin-top: 6px;
     padding-top: 10px;
-    border-top: 1px solid var(--line);
-    color: var(--ink);
-    font-weight: 700;
+    border-top: 1px solid rgba(224, 174, 98, 0.45);
+    color: #FFFBF3;
+    font-weight: 800;
   }
   .dt-row.big strong {
     font-family: "Bodoni Moda", Hahmlet, serif;
-    font-size: 24px;
-    font-weight: 600;
+    font-size: 28px;
+    font-weight: 800;
+    color: #FFCE7E;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
     font-variant-numeric: tabular-nums;
   }
 
@@ -1268,6 +1442,7 @@
       <li>매장 앞 정차</li>
       <li>유아의자</li>
       <li>월~금 11:00–20:00 · 토 휴무</li>
+      <li>일요일 라스트오더 20:30</li>
     </ul>
   </div>
 </header>
@@ -1295,11 +1470,11 @@
         </div>
 
         <div class="kind-switch" role="tablist" aria-label="예약 종류">
-          <button class="kind active" type="button" role="tab" id="btnPickup" aria-selected="true">
+          <button class="kind kind-pickup active" type="button" role="tab" id="btnPickup" aria-selected="true">
             <span class="k-title">매장 픽업 · 단체</span>
             <span class="k-sub">배곧동 매장 직접 수령 · 답례품</span>
           </button>
-          <button class="kind" type="button" role="tab" id="btnB2B" aria-selected="false">
+          <button class="kind kind-b2b" type="button" role="tab" id="btnB2B" aria-selected="false">
             <span class="k-title">납품 · 창업 상담</span>
             <span class="k-sub">카페 샵인샵 · 기술 전수 · 패키지</span>
           </button>
@@ -1307,7 +1482,7 @@
 
         <!-- B2C 픽업 폼 -->
         <form id="pickupForm" novalidate>
-          <section class="panel" id="menuSection">
+          <section class="panel photo-panel photo-menu" id="menuSection">
             <h2 class="sec-head">
               <span class="sec-num">01</span>
               <span class="sec-title">카스테라 컬렉션</span>
@@ -1317,7 +1492,7 @@
             <p class="err" id="errMenu" hidden></p>
           </section>
 
-          <section class="panel">
+          <section class="panel photo-panel photo-pickup">
             <h2 class="sec-head">
               <span class="sec-num">02</span>
               <span class="sec-title">수령 정보</span>
@@ -1372,7 +1547,7 @@
 
         <!-- B2B 상담 폼 -->
         <form id="b2bForm" novalidate hidden>
-          <section class="panel">
+          <section class="panel photo-panel photo-b2b">
             <h2 class="sec-head">
               <span class="sec-num">01</span>
               <span class="sec-title">문의 유형</span>
@@ -1382,7 +1557,7 @@
             <p class="err" id="errInquiry" hidden></p>
           </section>
 
-          <section class="panel">
+          <section class="panel photo-panel photo-consult">
             <h2 class="sec-head">
               <span class="sec-num">02</span>
               <span class="sec-title">상담 정보</span>
@@ -1460,7 +1635,7 @@
     <div class="info-rows">
       <div class="info-row">
         <span class="i-label">주소</span>
-        <p>경기 시흥시 서울대학로 59-69<br>(배곧동, 배곧테크노밸리) 1층 138호, 139호</p>
+        <p>경기 시흥시 서울대학로 59-21<br>배곧로얄팰리스 테크노 1차 189호</p>
       </div>
       <div class="info-row">
         <span class="i-label">전화</span>
@@ -1471,9 +1646,7 @@
       </div>
       <div class="info-row">
         <span class="i-label">영업</span>
-        <p>월–금 11:00–20:00 · 토요일 휴무<br>일요일 11:00–19:30
-          <small>일요일 마감 시간은 매장 상황에 따라 다를 수 있어요. 방문 전 전화로 확인해 주세요.</small>
-        </p>
+        <p>월–금 11:00–20:00 · 토요일 휴무<br>일요일 라스트오더 20:30</p>
       </div>
     </div>
     <div class="foot-chips">
@@ -1483,12 +1656,12 @@
       <span class="foot-chip">유아의자</span>
     </div>
     <div class="foot-links">
-      <a class="flink" href="https://place.map.kakao.com/1417115714">카카오맵 길찾기</a>
+      <a class="flink" href="https://map.kakao.com/?q=%EA%B2%BD%EA%B8%B0%20%EC%8B%9C%ED%9D%A5%EC%8B%9C%20%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EB%A1%9C%2059-21%20%EB%B0%B0%EA%B3%A7%EB%A1%9C%EC%96%84%ED%8C%B0%EB%A6%AC%EC%8A%A4%20%ED%85%8C%ED%81%AC%EB%85%B8%201%EC%B0%A8%20189%ED%98%B8">카카오맵 길찾기</a>
       <a class="flink" href="https://smartstore.naver.com/johnmarket">네이버 스마트스토어</a>
       <a class="flink" href="https://pongsin.co.kr/">공식 홈페이지 (납품·창업 안내)</a>
       <a class="flink" href="https://www.instagram.com/pongsincastella/">인스타그램 @pongsincastella</a>
     </div>
-    <p class="foot-legal">대표 문종인, 정희석 · 사업자등록번호 479-88-03405<br>© 퐁신제빵소. All Rights Reserved.</p>
+    <p class="foot-legal">대표 문종인, 정희석 · 사업자등록번호 479-88-03405<br>※ 본 페이지의 사진은 AI 연출 대표 이미지로 실제 제품과 차이가 있을 수 있습니다.<br>© 퐁신제빵소. All Rights Reserved.</p>
   </footer>
 </div>
 
@@ -1523,8 +1696,17 @@
       "아무 때나 괜찮아요"
     ],
     weekday_slots: (function () { var a = []; for (var h = 11; h < 20; h++) a.push(pad2(h) + ":00–" + pad2(h + 1) + ":00"); return a; })(),
-    sunday_slots: (function () { var a = []; for (var h = 11; h < 19; h++) a.push(pad2(h) + ":00–" + pad2(h + 1) + ":00"); return a; })(),
+    sunday_slots: (function () { var a = []; for (var h = 11; h < 20; h++) a.push(pad2(h) + ":00–" + pad2(h + 1) + ":00"); a.push("20:00–20:30 (라스트오더)"); return a; })(),
     statuses: ["대기", "확인", "완료"]
+  };
+
+  var MENU_PHOTOS = {
+    original: "assets/menu-original.jpg",
+    cream: "assets/menu-cream.jpg",
+    cheese: "assets/menu-cheese.jpg",
+    chocochip: "assets/menu-chocochip.jpg",
+    brunch: "assets/menu-brunch.jpg",
+    premium: "assets/menu-premium.jpg"
   };
 
   function pad2(n) { return (n < 10 ? "0" : "") + n; }
@@ -1580,6 +1762,7 @@
     DATA.menu.forEach(function (m) {
       var item = makeEl("div", "menu-item");
       item.dataset.key = m.key;
+      if (MENU_PHOTOS[m.key]) item.style.setProperty("--mi-photo", 'url("' + MENU_PHOTOS[m.key] + '")');
 
       var info = makeEl("div", "mi-info");
       info.appendChild(makeEl("p", "mi-name", m.name));
@@ -1700,7 +1883,7 @@
       note.classList.add("warn");
     } else if (day === 0) {
       setSlotOptions(DATA.sunday_slots);
-      note.textContent = "일요일은 11:00–19:30 영업해요.";
+      note.textContent = "일요일은 라스트오더 20:30이에요.";
     } else {
       setSlotOptions(DATA.weekday_slots);
       note.textContent = "월~금은 11:00–20:00 영업해요.";
@@ -1861,7 +2044,7 @@
     }
     lines.push("");
     lines.push("퐁신제빵소 · 031-8042-4446");
-    lines.push("경기 시흥시 서울대학로 59-69 (배곧동) 1층 138호, 139호");
+    lines.push("경기 시흥시 서울대학로 59-21 배곧로얄팰리스 테크노 1차 189호");
     return lines.join("\n");
   }
 
